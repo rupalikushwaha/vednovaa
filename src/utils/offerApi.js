@@ -23,10 +23,12 @@ export async function fetchOffer(offerId, signal) {
 }
 
 export async function updateOffer(action, fields) {
-  // The deployed Apps Script exposes doGet only; the signature pad compacts
-  // its image before this request to stay within the endpoint's URL limit.
-  const parameters = new URLSearchParams({ action, ...fields });
-  const response = await fetch(`${OFFER_API}?${parameters.toString()}`);
+  const body = new URLSearchParams({ action, ...fields });
+  const response = await fetch(OFFER_API, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+    body: body.toString(),
+  });
 
   return parseResponse(response);
 }
