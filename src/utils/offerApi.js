@@ -23,12 +23,10 @@ export async function fetchOffer(offerId, signal) {
 }
 
 export async function updateOffer(action, fields) {
-  const body = new URLSearchParams({ action, ...fields });
-  const response = await fetch(OFFER_API, {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
-    body: body.toString(),
-  });
+  // The deployed Apps Script exposes doGet only; using POST returns its HTML
+  // "Script function not found: doPost" response before the update can run.
+  const parameters = new URLSearchParams({ action, ...fields });
+  const response = await fetch(`${OFFER_API}?${parameters.toString()}`);
 
   return parseResponse(response);
 }
