@@ -1,71 +1,14 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import {
-  Target,
-  ShieldCheck,
-  FileSearch,
-  Rocket,
-  Cpu,
-  Trophy,
-  ShieldAlert,
   ArrowLeft,
   ArrowRight,
 } from "lucide-react";
+import { flushSync } from "react-dom";
+import { useNavigate } from "react-router-dom";
+import { processSteps } from "../data/processSteps";
 
 // ── Content: Vednovaa's full workflow ─────────────────────────────────
-const STEPS = [
-  {
-    number: "01",
-    title: "Diagnostic Call",
-    description:
-      "A 15-minute discussion with the HOD, TPO, or Professor to identify placement challenges and assess current student readiness.",
-    icon: Target,
-  },
-  {
-    number: "02",
-    title: "PRA",
-    subtitle: "Placement Readiness Assessment",
-    description:
-      "A structured management and student audit that measures placement preparedness through discussions and practical evaluation.",
-    icon: ShieldCheck,
-  },
-  {
-    number: "03",
-    title: "Report",
-    description:
-      "A comprehensive readiness report highlighting strengths, gaps, priorities, and actionable recommendations.",
-    icon: FileSearch,
-  },
-  {
-    number: "04",
-    title: "PRAP",
-    subtitle: "Placement Readiness Accelerator Program",
-    description:
-      "A 2-day industry-focused, hands-on learning program designed to bridge the gap between academics and real-world expectations.",
-    icon: Rocket,
-  },
-  {
-    number: "05",
-    title: "TDE",
-    subtitle: "Talent Development Engine",
-    description:
-      "An AI-powered assessment platform that tracks student decisions, performance, and skill progression throughout practical activities.",
-    icon: Cpu,
-  },
-  {
-    number: "06",
-    title: "Hackathon",
-    description:
-      "A real-world challenge where students apply their knowledge to solve industry problems while demonstrating teamwork and critical thinking.",
-    icon: Trophy,
-  },
-  {
-    number: "07",
-    title: "A-CySec Simulation",
-    description:
-      "An AI-powered cyber awareness platform that strengthens institutional cyber readiness through realistic phishing and social engineering simulations.",
-    icon: ShieldAlert,
-  },
-];
+const STEPS = processSteps;
 
 const AUTOPLAY_MS = 3500;
 const COUNT = STEPS.length;
@@ -96,6 +39,7 @@ function useViewport() {
 }
 
 export default function ImageSlider() {
+  const navigate = useNavigate();
   const [active, setActive] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const timerRef = useRef(null);
@@ -126,9 +70,25 @@ export default function ImageSlider() {
   }, [isPaused]);
 
   const handleManualNav = (i) => goTo(i);
+  const openStep = (step) => {
+    const destination = `/process/${step.slug}`;
+    const navigateToStep = (scrollImmediately = false) => {
+      flushSync(() => navigate(destination));
+      if (scrollImmediately) {
+        window.scrollTo(0, 0);
+      }
+    };
+
+    if (typeof document !== "undefined" && document.startViewTransition) {
+      document.startViewTransition(() => navigateToStep(true));
+      return;
+    }
+
+    navigateToStep();
+  };
 
   return (
-    <section style={{ width: "100%", padding: "56px 24px" }}>
+    <section id="process-journey" style={{ width: "100%", padding: "56px 24px" }}>
       <div
         style={{
           maxWidth: 1100,
@@ -201,7 +161,15 @@ export default function ImageSlider() {
           return (
             <div
               key={step.number}
-              onClick={() => handleManualNav(i)}
+              onClick={() => openStep(step)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  openStep(step);
+                }
+              }}
+              role="link"
+              tabIndex={0}
               style={{
                 position: "absolute",
                 top: "50%",

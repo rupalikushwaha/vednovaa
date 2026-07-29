@@ -5,6 +5,14 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
 import { ensureGtagQueue } from "./utils/analytics";
+import ProcessStep from "./pages/ProcessStep";
+import DiagnosticCall from "./pages/DiagnosticCall";
+import PlacementReadinessAssessment from "./pages/PlacementReadinessAssessment";
+import PlacementReadinessReport from "./pages/PlacementReadinessReport";
+import PlacementReadinessAcceleratorProgram from "./pages/PlacementReadinessAcceleratorProgram";
+import TalentDevelopmentEngine from "./pages/TalentDevelopmentEngine";
+import Hackathon from "./pages/Hackathon";
+import ACySecSimulation from "./pages/ACySecSimulation";
 
 const Home = lazy(() => import("./pages/Home"));
 const Services = lazy(() => import("./pages/Services"));
@@ -75,17 +83,34 @@ function App() {
   const AppContent = () => {
     const location = useLocation();
     const isOfferPortal = location.pathname === "/offer";
+    const diagnosticAlignedProcessPaths = [
+      "/process/pra",
+      "/process/reports",
+      "/process/prap",
+      "/process/tde",
+      "/process/hackathon",
+      "/process/a-cysec-simulation",
+    ];
+    const usesDiagnosticCallRhythm = diagnosticAlignedProcessPaths.includes(location.pathname);
 
     return (
       <>
         <GoogleAnalytics />
         <ScrollToTop />
-        <div className={isOfferPortal ? "min-h-screen" : "flex min-h-screen flex-col bg-white"}>
+        <div className={isOfferPortal ? "min-h-screen" : `flex min-h-screen flex-col bg-white${usesDiagnosticCallRhythm ? " diagnostic-aligned-process" : ""}`}>
           {!isOfferPortal && <Navbar />}
           <main className={isOfferPortal ? "" : "grow"}>
             <Suspense fallback={<div className="min-h-screen bg-white" />}>
               <Routes>
                 <Route path="/offer" element={<OfferPortal />} />
+                <Route path="/process/diagnostic-call" element={<DiagnosticCall />} />
+                <Route path="/process/pra" element={<PlacementReadinessAssessment />} />
+                <Route path="/process/reports" element={<PlacementReadinessReport />} />
+                <Route path="/process/prap" element={<PlacementReadinessAcceleratorProgram />} />
+                <Route path="/process/tde" element={<TalentDevelopmentEngine />} />
+                <Route path="/process/hackathon" element={<Hackathon />} />
+                <Route path="/process/a-cysec-simulation" element={<ACySecSimulation />} />
+                <Route path="/process/:slug" element={<ProcessStep />} />
                 <Route path="/" element={<Home />} />
                 <Route path="/services" element={<Services />} />
                 <Route path="/products" element={<Products />} />

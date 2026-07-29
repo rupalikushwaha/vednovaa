@@ -14,8 +14,20 @@ const publicRoutes = [
   "/upcoming",
   "/privacy-policy",
   "/terms-and-conditions",
+  "/process/diagnostic-call",
+  "/process/pra",
+  "/process/reports",
+  "/process/prap",
+  "/process/tde",
+  "/process/placement-readiness-assessment",
+  "/process/readiness-report",
+  "/process/placement-readiness-accelerator-program",
+  "/process/talent-development-engine",
+  "/process/hackathon",
+  "/process/a-cysec-simulation",
 ];
 const privateRoutes = ["/offer"];
+const dynamicPublicRoutes = ["/process/:slug"];
 
 describe("production SEO assets", () => {
   it("robots allows public routes and references the preferred sitemap", () => {
@@ -28,7 +40,11 @@ describe("production SEO assets", () => {
   it("normalizes production routes without trailing slashes", () => {
     const vercelConfig = JSON.parse(fs.readFileSync(path.join(projectRoot, "vercel.json"), "utf8"));
     expect(vercelConfig.trailingSlash).toBe(false);
-    expect(vercelConfig.rewrites.map(({ source }) => source).sort()).toEqual([...publicRoutes.slice(1), ...privateRoutes].sort());
+    expect(vercelConfig.rewrites.map(({ source }) => source).sort()).toEqual([
+      ...publicRoutes.slice(1).filter((route) => !route.startsWith("/process/")),
+      ...dynamicPublicRoutes,
+      ...privateRoutes,
+    ].sort());
     expect(vercelConfig.rewrites.every(({ destination }) => destination === "/index.html")).toBe(true);
     expect(vercelConfig.rewrites.some(({ source }) => source.includes(".*"))).toBe(false);
   });
@@ -44,7 +60,7 @@ describe("production SEO assets", () => {
   it("all routed pages use preferred-domain canonical URLs and no noindex", () => {
     const pagesDirectory = path.join(projectRoot, "src/pages");
     const pageSources = fs.readdirSync(pagesDirectory)
-      .filter((file) => file !== "OfferPortal.jsx")
+      .filter((file) => !["OfferPortal.jsx", "ProcessStep.jsx"].includes(file))
       .filter((file) => file.endsWith(".jsx"))
       .map((file) => fs.readFileSync(path.join(pagesDirectory, file), "utf8"));
 
@@ -55,12 +71,15 @@ describe("production SEO assets", () => {
     expect(pageSources.filter((source) => source.includes("const canonical =")).every(
       (source) => source.includes(`const canonical = "${productionOrigin}`),
     )).toBe(true);
+    const processStepSource = fs.readFileSync(path.join(pagesDirectory, "ProcessStep.jsx"), "utf8");
+    expect(processStepSource).toContain('const canonical = `${productionOrigin}/process/${step.slug}`');
+    expect(processStepSource.toLowerCase()).not.toContain("noindex");
   });
 
   it("provides unique titles, descriptions, and one canonical declaration per route", () => {
     const pagesDirectory = path.join(projectRoot, "src/pages");
     const metadata = fs.readdirSync(pagesDirectory)
-      .filter((file) => file !== "OfferPortal.jsx")
+      .filter((file) => !["OfferPortal.jsx", "ProcessStep.jsx"].includes(file))
       .filter((file) => file.endsWith(".jsx"))
       .map((file) => {
         const source = fs.readFileSync(path.join(pagesDirectory, file), "utf8");

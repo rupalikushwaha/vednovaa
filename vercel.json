@@ -2,6 +2,7 @@
   "trailingSlash": false,
   "rewrites": [
     { "source": "/offer", "destination": "/index.html" },
+    { "source": "/process/:slug", "destination": "/index.html" },
     { "source": "/services", "destination": "/index.html" },
     { "source": "/products", "destination": "/index.html" },
     { "source": "/casestudies", "destination": "/index.html" },
