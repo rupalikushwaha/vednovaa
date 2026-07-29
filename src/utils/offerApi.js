@@ -23,8 +23,8 @@ export async function fetchOffer(offerId, signal) {
 }
 
 export async function updateOffer(action, fields) {
-  // The deployed Apps Script exposes doGet only; using POST returns its HTML
-  // "Script function not found: doPost" response before the update can run.
+  // The deployed Apps Script exposes doGet only; the signature pad compacts
+  // its image before this request to stay within the endpoint's URL limit.
   const parameters = new URLSearchParams({ action, ...fields });
   const response = await fetch(`${OFFER_API}?${parameters.toString()}`);
 

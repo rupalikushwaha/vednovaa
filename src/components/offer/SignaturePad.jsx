@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const CANVAS_HEIGHT = 192;
+const MAX_SIGNATURE_DATA_URL_LENGTH = 3400;
 
 export default function SignaturePad({ onChange }) {
   const canvasRef = useRef(null);
   const drawingRef = useRef(false);
+  const pathsRef = useRef([]);
   const [paths, setPaths] = useState([]);
 
   const drawPaths = useCallback((nextPaths) => {
@@ -49,25 +51,60 @@ export default function SignaturePad({ onChange }) {
     return { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
   };
 
-  const notifySignatureChange = () => {
+  const createCompactSignature = () => {
     const canvas = canvasRef.current;
-    onChange(paths.length > 0, paths.length ? canvas?.toDataURL("image/png") : "");
+    if (!canvas) return "";
+
+    const compactCanvas = document.createElement("canvas");
+    let width = 360;
+    let height = 96;
+    let quality = 0.72;
+    let signature = "";
+
+    for (let attempt = 0; attempt < 7; attempt += 1) {
+      compactCanvas.width = width;
+      compactCanvas.height = height;
+      const context = compactCanvas.getContext("2d");
+      context.fillStyle = "#ffffff";
+      context.fillRect(0, 0, width, height);
+      context.drawImage(canvas, 0, 0, width, height);
+      signature = compactCanvas.toDataURL("image/jpeg", quality);
+
+      if (signature.length <= MAX_SIGNATURE_DATA_URL_LENGTH) {
+        return signature;
+      }
+
+      width = Math.max(120, Math.round(width * 0.76));
+      height = Math.max(36, Math.round(height * 0.76));
+      quality = Math.max(0.28, quality - 0.08);
+    }
+
+    return signature;
+  };
+
+  const notifySignatureChange = () => {
+    const nextPaths = pathsRef.current;
+    drawPaths(nextPaths);
+    onChange(nextPaths.length > 0, nextPaths.length ? createCompactSignature() : "");
   };
 
   const startDrawing = (event) => {
     event.preventDefault();
     drawingRef.current = true;
     event.currentTarget.setPointerCapture?.(event.pointerId);
-    const nextPaths = [...paths, [pointFromEvent(event)]];
+    const nextPaths = [...pathsRef.current, [pointFromEvent(event)]];
+    pathsRef.current = nextPaths;
     setPaths(nextPaths);
     onChange(true, "");
   };
 
   const continueDrawing = (event) => {
     if (!drawingRef.current) return;
-    const nextPaths = paths.length
-      ? [...paths.slice(0, -1), [...paths[paths.length - 1], pointFromEvent(event)]]
-      : paths;
+    const currentPaths = pathsRef.current;
+    const nextPaths = currentPaths.length
+      ? [...currentPaths.slice(0, -1), [...currentPaths[currentPaths.length - 1], pointFromEvent(event)]]
+      : currentPaths;
+    pathsRef.current = nextPaths;
     setPaths(nextPaths);
   };
 
@@ -77,6 +114,7 @@ export default function SignaturePad({ onChange }) {
   };
 
   const clearSignature = () => {
+    pathsRef.current = [];
     setPaths([]);
     onChange(false, "");
   };
