@@ -17,6 +17,7 @@ const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const CBBhandari = lazy(() => import("./pages/CBBhandari"));
 const OxfordCollege = lazy(() => import("./pages/OxfordCollege"));
 const Upcoming = lazy(() => import("./pages/Upcoming"));
+const OfferPortal = lazy(() => import("./pages/OfferPortal"));
 const GA_ID = "G-6P8PD0YJD9";
 
 export function configureGoogleAnalytics(pagePath) {
@@ -71,58 +72,42 @@ function GoogleAnalytics() {
 }
 
 function App() {
+  const AppContent = () => {
+    const location = useLocation();
+    const isOfferPortal = location.pathname === "/offer";
+
+    return (
+      <>
+        <GoogleAnalytics />
+        <ScrollToTop />
+        <div className={isOfferPortal ? "min-h-screen" : "flex min-h-screen flex-col bg-white"}>
+          {!isOfferPortal && <Navbar />}
+          <main className={isOfferPortal ? "" : "grow"}>
+            <Suspense fallback={<div className="min-h-screen bg-white" />}>
+              <Routes>
+                <Route path="/offer" element={<OfferPortal />} />
+                <Route path="/" element={<Home />} />
+                <Route path="/services" element={<Services />} />
+                <Route path="/products" element={<Products />} />
+                <Route path="/casestudies" element={<CaseStudies />} />
+                <Route path="/contactus" element={<ContactUs />} />
+                <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+                <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                <Route path="/cb-bhandari" element={<CBBhandari />} />
+                <Route path="/oxford-college" element={<OxfordCollege />} />
+                <Route path="/upcoming" element={<Upcoming />} />
+              </Routes>
+            </Suspense>
+          </main>
+          {!isOfferPortal && <Footer />}
+        </div>
+      </>
+    );
+  };
+
   return (
     <BrowserRouter>
-      <GoogleAnalytics />
-      <ScrollToTop />
-
-      <div className="flex min-h-screen flex-col bg-white">
-        <Navbar />
-
-        <main className="grow">
-          <Suspense fallback={<div className="min-h-screen bg-white" /> }>
-            <Routes>
-              <Route path="/" element={<Home />} />
-
-              <Route path="/services" element={<Services />} />
-
-              <Route path="/products" element={<Products />} />
-
-              <Route path="/casestudies" element={<CaseStudies />} />
-
-              <Route path="/contactus" element={<ContactUs />} />
-
-              <Route
-                path="/terms-and-conditions"
-                element={<TermsAndConditions />}
-              />
-
-              <Route
-                path="/privacy-policy"
-                element={<PrivacyPolicy />}
-              />
-
-              {/* New Pages */}
-              <Route
-                path="/cb-bhandari"
-                element={<CBBhandari />}
-              />
-
-              <Route
-                path="/oxford-college"
-                element={<OxfordCollege />}
-              />
-
-              <Route
-                path="/upcoming"
-                element={<Upcoming />}
-              />
-            </Routes>
-          </Suspense>
-        </main>
-
-        <Footer />
-      </div>
+      <AppContent />
     </BrowserRouter>
   );
 }
