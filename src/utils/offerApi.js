@@ -1,4 +1,4 @@
-const OFFER_API = "https://script.google.com/macros/s/AKfycbxv_D_qKnhKlBzDDWogal6inyG44WTe9QX-6crghtqO2ehGdMe8Lh9McGMncqHqOtGAHw/exec";
+const OFFER_API = "https://script.google.com/macros/s/AKfycbyoLb8jegX3spDUXZl1_TFobI_NerXkPBGPmOA0vng5_aWWtMykhBPmWZEYrbi7UsHcMw/exec";
 
 const parseResponse = async (response) => {
   const text = await response.text();
