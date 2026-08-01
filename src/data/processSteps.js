@@ -19,7 +19,6 @@ export const processSteps = [
   {
     number: "02",
     slug: "pra",
-    legacySlugs: ["placement-readiness-assessment"],
     title: "PRA",
     subtitle: "Placement Readiness Assessment",
     description: "A structured management and student audit that measures placement preparedness through discussions and practical evaluation.",
@@ -28,7 +27,6 @@ export const processSteps = [
   {
     number: "03",
     slug: "reports",
-    legacySlugs: ["readiness-report"],
     title: "Report",
     description: "A comprehensive readiness report highlighting strengths, gaps, priorities, and actionable recommendations.",
     icon: FileSearch,
@@ -36,7 +34,6 @@ export const processSteps = [
   {
     number: "04",
     slug: "prap",
-    legacySlugs: ["placement-readiness-accelerator-program"],
     title: "PRAP",
     subtitle: "Placement Readiness Accelerator Program",
     description: "A 2-day industry-focused, hands-on learning program designed to bridge the gap between academics and real-world expectations.",
@@ -45,7 +42,6 @@ export const processSteps = [
   {
     number: "05",
     slug: "tde",
-    legacySlugs: ["talent-development-engine"],
     title: "TDE",
     subtitle: "Talent Development Engine",
     description: "An AI-powered assessment platform that tracks student decisions, performance, and skill progression throughout practical activities.",

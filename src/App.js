@@ -5,7 +5,6 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
 import { ensureGtagQueue } from "./utils/analytics";
-import ProcessStep from "./pages/ProcessStep";
 import DiagnosticCall from "./pages/DiagnosticCall";
 import PlacementReadinessAssessment from "./pages/PlacementReadinessAssessment";
 import PlacementReadinessReport from "./pages/PlacementReadinessReport";
@@ -110,7 +109,6 @@ function App() {
                 <Route path="/process/tde" element={<TalentDevelopmentEngine />} />
                 <Route path="/process/hackathon" element={<Hackathon />} />
                 <Route path="/process/a-cysec-simulation" element={<ACySecSimulation />} />
-                <Route path="/process/:slug" element={<ProcessStep />} />
                 <Route path="/" element={<Home />} />
                 <Route path="/services" element={<Services />} />
                 <Route path="/products" element={<Products />} />

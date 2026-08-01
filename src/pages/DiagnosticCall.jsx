@@ -4,8 +4,10 @@ import { ArrowLeft, ArrowRight, CheckCircle2, ClipboardList, Compass, LineChart,
 import { Link } from "react-router-dom";
 import { getPageParameters, trackEvent } from "../utils/analytics";
 
-const title = "Diagnostic Call for Colleges | Placement Readiness Consulting | Vednovaa";
-const description = "Understand your institution's placement readiness before investing in training. Vednovaa's Diagnostic Call helps colleges identify placement gaps, student readiness challenges and opportunities to improve placement outcomes through a structured consulting approach.";
+const title = "Diagnostic Call | Placement Readiness Consultation for Colleges | Vednovaa";
+const description = "Start with Vednovaa's Diagnostic Call to identify placement challenges, student skill gaps, and institutional priorities before implementing any training or assessment program.";
+const openGraphDescription = "Identify institutional placement challenges, student skill gaps, and the right next step through Vednovaa's Diagnostic Call for colleges.";
+const twitterDescription = "Identify placement challenges and student skill gaps before investing in training through Vednovaa's Diagnostic Call.";
 const canonical = "https://www.vednovaa.com/process/diagnostic-call";
 const socialImage = "https://res.cloudinary.com/dmjunqp6p/image/upload/f_auto,q_80,w_300/v1780596718/VEDNOVAA_-_1-removebg-preview_tszg2f.png";
 
@@ -75,10 +77,12 @@ export default function DiagnosticCall() {
         <link rel="canonical" href={canonical} />
         <meta property="og:type" content="website" />
         <meta property="og:title" content={title} />
-        <meta property="og:description" content={description} />
+        <meta property="og:description" content={openGraphDescription} />
         <meta property="og:url" content={canonical} />
         <meta property="og:site_name" content="Vednovaa" />
         <meta property="og:image" content={socialImage} />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={twitterDescription} />
         <script type="application/ld+json">{JSON.stringify(schema)}</script>
       </Helmet>
 
@@ -88,7 +92,7 @@ export default function DiagnosticCall() {
           <h1 className="mt-5 text-4xl font-bold leading-tight tracking-tight text-slate-900 sm:text-6xl">Diagnostic Call</h1>
           <p className="mt-5 text-2xl font-semibold leading-snug text-[#004aad] sm:text-3xl">Every Successful Placement Strategy Begins with Understanding the Institution</p>
           <div className="mt-8 max-w-3xl space-y-5 text-lg leading-8 text-slate-700">
-            <p>Every institution has different strengths, challenges, academic priorities and placement goals.</p>
+            <p>Vednovaa's Diagnostic Call is the first step in understanding an institution's placement readiness. It helps HODs, TPOs, professors and institutional leaders discuss current placement challenges, student skill gaps, existing training efforts and department-level priorities before moving towards assessment or implementation.</p>
             <p>Before recommending any training program, workshop or implementation, Vednovaa begins by understanding your institution through a structured Diagnostic Call.</p>
             <p><strong>This is not a sales meeting.</strong> It is a professional consultation that helps institutions identify placement readiness gaps, understand industry expectations and explore practical opportunities for improvement before investing in any solution.</p>
           </div>
