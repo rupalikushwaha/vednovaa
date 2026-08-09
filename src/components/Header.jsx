@@ -148,6 +148,16 @@ const Header = () => {
             <div
               className="absolute inset-0 w-full h-full rounded-[30px] p-8 flex flex-col justify-center bg-gradient-to-br from-[#86efac] to-[#22c55e] shadow-2xl overflow-hidden flip-card-front"
               style={{ backfaceVisibility: "hidden" }}
+              role="link"
+              tabIndex={0}
+              aria-label="Open Svabix"
+              onClick={() => window.location.assign("/svabix")}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  window.location.assign("/svabix");
+                }
+              }}
             >
               {isAnimationReady && !reduceMotion && (
                 <motion.div
@@ -316,6 +326,16 @@ const Header = () => {
               <div
                 className="absolute inset-0 w-full h-full rounded-[24px] sm:rounded-[30px] md:rounded-[36px] p-4 sm:p-5 md:p-6 flex flex-col justify-center bg-gradient-to-br from-[#86efac] to-[#22c55e] shadow-2xl overflow-hidden flip-card-front"
                 style={{ backfaceVisibility: "hidden" }}
+                role="link"
+                tabIndex={0}
+                aria-label="Open Svabix"
+                onClick={() => window.location.assign("/svabix")}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    window.location.assign("/svabix");
+                  }
+                }}
               >
                 {isAnimationReady && !reduceMotion && (
                   <motion.div

@@ -39,13 +39,15 @@ describe("production SEO assets", () => {
 
   it("normalizes production routes without trailing slashes", () => {
     const vercelConfig = JSON.parse(fs.readFileSync(path.join(projectRoot, "vercel.json"), "utf8"));
+    const spaRewrites = vercelConfig.rewrites.filter(({ destination }) => destination === "/index.html");
     expect(vercelConfig.trailingSlash).toBe(false);
-    expect(vercelConfig.rewrites.map(({ source }) => source).sort()).toEqual([
+    expect(vercelConfig.rewrites[0]).toEqual({ source: "/svabix", destination: "/svabix/index.html" });
+    expect(spaRewrites.map(({ source }) => source).sort()).toEqual([
       ...publicRoutes.slice(1).filter((route) => !route.startsWith("/process/")),
       ...dynamicPublicRoutes,
       ...privateRoutes,
     ].sort());
-    expect(vercelConfig.rewrites.every(({ destination }) => destination === "/index.html")).toBe(true);
+    expect(spaRewrites.every(({ destination }) => destination === "/index.html")).toBe(true);
     expect(vercelConfig.rewrites.some(({ source }) => source.includes(".*"))).toBe(false);
   });
 
