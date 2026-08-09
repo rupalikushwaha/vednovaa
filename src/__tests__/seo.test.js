@@ -41,7 +41,10 @@ describe("production SEO assets", () => {
     const vercelConfig = JSON.parse(fs.readFileSync(path.join(projectRoot, "vercel.json"), "utf8"));
     const spaRewrites = vercelConfig.rewrites.filter(({ destination }) => destination === "/index.html");
     expect(vercelConfig.trailingSlash).toBe(false);
-    expect(vercelConfig.rewrites[0]).toEqual({ source: "/svabix", destination: "/svabix/index.html" });
+    expect(vercelConfig.rewrites.slice(0, 2)).toEqual([
+      { source: "/svabix", destination: "/svabix/index.html" },
+      { source: "/screen2skills", destination: "/screen2skills/index.html" },
+    ]);
     expect(spaRewrites.map(({ source }) => source).sort()).toEqual([
       ...publicRoutes.slice(1).filter((route) => !route.startsWith("/process/")),
       ...dynamicPublicRoutes,
