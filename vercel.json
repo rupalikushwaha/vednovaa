@@ -2,6 +2,7 @@
   "trailingSlash": false,
   "rewrites": [
     { "source": "/svabix", "destination": "/svabix/index.html" },
+    { "source": "/screen2skills", "destination": "/screen2skills/index.html" },
     { "source": "/offer", "destination": "/index.html" },
     { "source": "/process/:slug", "destination": "/index.html" },
     { "source": "/services", "destination": "/index.html" },
