@@ -144,20 +144,21 @@ const Header = () => {
             }}
             animate={{ rotateY: reduceMotion ? 0 : isFront ? 0 : 180 }}
             transition={{ duration: 0.8, ease: "easeInOut" }}
+            role="link"
+            tabIndex={0}
+            aria-label={isFront || reduceMotion ? "Open Svabix" : "Open Screen2Skills"}
+            onClick={() => window.location.assign(isFront || reduceMotion ? "/svabix" : "/screen2skills")}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                window.location.assign(isFront || reduceMotion ? "/svabix" : "/screen2skills");
+              }
+            }}
           >
             <div
               className="absolute inset-0 w-full h-full rounded-[30px] p-8 flex flex-col justify-center bg-gradient-to-br from-[#86efac] to-[#22c55e] shadow-2xl overflow-hidden flip-card-front"
               style={{ backfaceVisibility: "hidden" }}
-              role="link"
-              tabIndex={0}
-              aria-label="Open Svabix"
-              onClick={() => window.location.assign("/svabix")}
-              onKeyDown={(event) => {
-                if (event.key === "Enter" || event.key === " ") {
-                  event.preventDefault();
-                  window.location.assign("/svabix");
-                }
-              }}
+              aria-hidden={!isFront && !reduceMotion}
             >
               {isAnimationReady && !reduceMotion && (
                 <motion.div
@@ -184,16 +185,7 @@ const Header = () => {
             <div
               className="absolute inset-0 w-full h-full rounded-[30px] p-8 flex flex-col justify-center bg-gradient-to-br from-[#d8b4fe] to-[#7c3aed] shadow-2xl overflow-hidden flip-card-back"
               style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
-              role="link"
-              tabIndex={0}
-              aria-label="Open Screen2Skills"
-              onClick={() => window.location.assign("/screen2skills")}
-              onKeyDown={(event) => {
-                if (event.key === "Enter" || event.key === " ") {
-                  event.preventDefault();
-                  window.location.assign("/screen2skills");
-                }
-              }}
+              aria-hidden={isFront || reduceMotion}
             >
               {isAnimationReady && !reduceMotion && (
                 <motion.div
@@ -332,20 +324,21 @@ const Header = () => {
               }}
               animate={{ rotateY: reduceMotion ? 0 : isFront ? 0 : 180 }}
               transition={{ duration: 0.8, ease: "easeInOut" }}
+              role="link"
+              tabIndex={0}
+              aria-label={isFront || reduceMotion ? "Open Svabix" : "Open Screen2Skills"}
+              onClick={() => window.location.assign(isFront || reduceMotion ? "/svabix" : "/screen2skills")}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  window.location.assign(isFront || reduceMotion ? "/svabix" : "/screen2skills");
+                }
+              }}
             >
               <div
                 className="absolute inset-0 w-full h-full rounded-[24px] sm:rounded-[30px] md:rounded-[36px] p-4 sm:p-5 md:p-6 flex flex-col justify-center bg-gradient-to-br from-[#86efac] to-[#22c55e] shadow-2xl overflow-hidden flip-card-front"
                 style={{ backfaceVisibility: "hidden" }}
-                role="link"
-                tabIndex={0}
-                aria-label="Open Svabix"
-                onClick={() => window.location.assign("/svabix")}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    window.location.assign("/svabix");
-                  }
-                }}
+                aria-hidden={!isFront && !reduceMotion}
               >
                 {isAnimationReady && !reduceMotion && (
                   <motion.div
@@ -372,16 +365,7 @@ const Header = () => {
               <div
                 className="absolute inset-0 w-full h-full rounded-[24px] sm:rounded-[30px] md:rounded-[36px] p-4 sm:p-5 md:p-6 flex flex-col justify-center bg-gradient-to-br from-[#d8b4fe] to-[#7c3aed] shadow-2xl overflow-hidden"
                 style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
-                role="link"
-                tabIndex={0}
-                aria-label="Open Screen2Skills"
-                onClick={() => window.location.assign("/screen2skills")}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    window.location.assign("/screen2skills");
-                  }
-                }}
+                aria-hidden={isFront || reduceMotion}
               >
                 {isAnimationReady && !reduceMotion && (
                   <motion.div
