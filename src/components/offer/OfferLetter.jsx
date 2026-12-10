@@ -43,6 +43,12 @@ function BulletList({ items }) {
 
 export default function OfferLetter({ offer, hasSignature, signatureImage, onSignatureChange, accepted, acceptedAt, isAccepting, acceptanceError, onAccept, onPrint }) {
   const candidateName = offer.Name;
+  const version = String(offer["Template Version"] || "v1").trim().toLowerCase();
+  const isV2 = version === "v2";
+  const role = offer.roleContent;
+  const templateReady = version === "v1" || (isV2 && role &&
+    [role.overview, role.trainingPeriod, role.targetsAndIncentive, role.confidentiality].every(hasValue) &&
+    Array.isArray(role.responsibilities) && role.responsibilities.length > 0);
   const workMode = offer.Mode === "Hybrid" ? "Hybrid (Bangalore)" : offer.Mode;
   const detailRows = [
     ["Candidate Name", offer.Name], ["Email", offer.Email], ["Position", offer.Position], ["Department", "Business Development"],
@@ -51,6 +57,8 @@ export default function OfferLetter({ offer, hasSignature, signatureImage, onSig
     ["Office Address", "BHive Premium HSR Campus (Co-working)"], ["Organization", "Vednovaa Private Limited"],
   ].filter(([, value]) => hasValue(value));
   const compensationRows = [["Monthly Stipend", offer.Stipend], ["Performance Incentive", offer.Incentive]].filter(([, value]) => hasValue(value));
+
+  if (!templateReady) return <p role="alert">Offer template unavailable. Please contact Vednovaa before accepting.</p>;
 
   return (
     <section className="offer-letter-wrap" aria-labelledby="offer-letter-heading">
@@ -78,7 +86,10 @@ export default function OfferLetter({ offer, hasSignature, signatureImage, onSig
           {compensationRows.length > 0 && <><h2>Compensation &amp; Benefits</h2><dl className="offer-details offer-details-compact">{compensationRows.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}<div><dt>Payment Frequency</dt><dd>Monthly</dd></div></dl></>}
 
           <h2>Roles &amp; Responsibilities</h2>
-          <BulletList items={listItems.responsibilities} />
+          {isV2 && <p>{role.overview}</p>}
+          <BulletList items={isV2 ? role.responsibilities : listItems.responsibilities} />
+
+          {isV2 && <><h2>Training Period</h2><p>{role.trainingPeriod}</p><h2>Performance Targets &amp; Incentives</h2><p>{role.targetsAndIncentive}</p></>}
 
           <h2>Learning Opportunities</h2>
           <BulletList items={listItems.learning} />
@@ -88,6 +99,7 @@ export default function OfferLetter({ offer, hasSignature, signatureImage, onSig
 
           <h2>Confidentiality</h2>
           <p>All confidential information, documents, training materials, customer information, and business processes shared during the internship must remain confidential during and after the internship.</p>
+          {isV2 && <p>{role.confidentiality}</p>}
 
           <h2>Leave Policy</h2>
           <BulletList items={listItems.leave} />
